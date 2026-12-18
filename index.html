@@ -1,0 +1,568 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#101a17" />
+    <title>Estudiantes | BKA</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --ink: #17231f;
+        --muted: #74817b;
+        --line: #e5eae6;
+        --paper: #ffffff;
+        --canvas: #f4f6f3;
+        --green: #245c46;
+        --green-soft: #e9f2ec;
+        --orange: #e6a14a;
+        font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        color: var(--ink);
+        background:
+          radial-gradient(ellipse at 85% 0%, rgb(230 161 74 / 12%), transparent 28rem),
+          var(--canvas);
+      }
+
+      .hero {
+        padding: 38px max(24px, calc((100% - 1180px) / 2)) 34px;
+        color: #f4f7f3;
+        background: #101a17;
+      }
+
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 11px;
+        margin-bottom: 36px;
+        color: #c9d7ce;
+        font-size: 12px;
+        font-weight: 750;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      .brand-mark {
+        display: grid;
+        width: 30px;
+        height: 30px;
+        place-items: center;
+        color: #101a17;
+        background: var(--orange);
+        border-radius: 9px;
+        font-size: 14px;
+        letter-spacing: 0;
+      }
+
+      .eyebrow {
+        margin: 0 0 9px;
+        color: #a7c1af;
+        font-size: 11px;
+        font-weight: 750;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: clamp(32px, 5vw, 48px);
+        font-weight: 700;
+        letter-spacing: -0.045em;
+      }
+
+      .intro {
+        max-width: 580px;
+        margin: 12px 0 0;
+        color: #aebbb4;
+        font-size: 15px;
+        line-height: 1.65;
+      }
+
+      main {
+        width: min(1180px, calc(100% - 40px));
+        margin: 0 auto;
+        padding: 25px 0 60px;
+      }
+
+      .stats {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 23px;
+      }
+
+      .stat {
+        min-height: 94px;
+        padding: 18px 20px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: 0 4px 14px rgb(23 35 31 / 3%);
+      }
+
+      .stat-label {
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 600;
+      }
+
+      .stat-value {
+        display: block;
+        margin-top: 7px;
+        color: var(--green);
+        font-size: 25px;
+        font-weight: 750;
+        letter-spacing: -0.04em;
+      }
+
+      .toolbar {
+        display: grid;
+        grid-template-columns: minmax(220px, 1fr) 190px 170px;
+        gap: 10px;
+        margin-bottom: 15px;
+      }
+
+      .search-wrap {
+        position: relative;
+      }
+
+      .search-icon {
+        position: absolute;
+        top: 50%;
+        left: 14px;
+        color: #849089;
+        pointer-events: none;
+        transform: translateY(-50%);
+      }
+
+      input,
+      select {
+        width: 100%;
+        min-height: 45px;
+        padding: 0 13px;
+        color: var(--ink);
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        font: inherit;
+        font-size: 13px;
+        outline: none;
+      }
+
+      input {
+        padding-left: 40px;
+      }
+
+      input:focus,
+      select:focus {
+        border-color: #83a48f;
+        box-shadow: 0 0 0 3px rgb(36 92 70 / 10%);
+      }
+
+      .result-count {
+        margin: 0 0 13px;
+        color: var(--muted);
+        font-size: 12px;
+      }
+
+      .student-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      .student-card {
+        min-width: 0;
+        padding: 19px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        box-shadow: 0 4px 14px rgb(23 35 31 / 3%);
+      }
+
+      .card-heading {
+        display: flex;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 12px;
+        padding-bottom: 15px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .student-name {
+        overflow-wrap: anywhere;
+        margin: 0;
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .student-meta {
+        margin: 5px 0 0;
+        color: var(--muted);
+        font-size: 12px;
+        line-height: 1.5;
+      }
+
+      .plan {
+        flex: 0 0 auto;
+        padding: 6px 9px;
+        color: var(--green);
+        background: var(--green-soft);
+        border-radius: 999px;
+        font-size: 10px;
+        font-weight: 750;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+      }
+
+      .details {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px 18px;
+        padding-top: 15px;
+      }
+
+      .detail {
+        min-width: 0;
+      }
+
+      .detail-label {
+        display: block;
+        margin-bottom: 4px;
+        color: #88938d;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+      }
+
+      .detail-value {
+        display: block;
+        overflow-wrap: anywhere;
+        color: #34413b;
+        font-size: 12px;
+        line-height: 1.45;
+      }
+
+      .empty,
+      .error {
+        grid-column: 1 / -1;
+        padding: 38px 20px;
+        color: var(--muted);
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        text-align: center;
+        font-size: 14px;
+      }
+
+      .error {
+        color: #9b3029;
+        background: #fff7f6;
+        border-color: #f0d1cd;
+      }
+
+      .load-more-wrap {
+        display: flex;
+        justify-content: center;
+        padding-top: 22px;
+      }
+
+      .load-more {
+        min-height: 42px;
+        padding: 0 19px;
+        color: var(--green);
+        background: var(--paper);
+        border: 1px solid #cddbd1;
+        border-radius: 10px;
+        font: inherit;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+      }
+
+      .load-more:hover {
+        background: var(--green-soft);
+      }
+
+      .load-more[hidden] {
+        display: none;
+      }
+
+      footer {
+        padding: 0 20px 25px;
+        color: #89948e;
+        text-align: center;
+        font-size: 11px;
+      }
+
+      @media (max-width: 760px) {
+        .hero {
+          padding: 28px 22px 30px;
+        }
+
+        .brand {
+          margin-bottom: 29px;
+        }
+
+        main {
+          width: min(100% - 28px, 600px);
+          padding-top: 17px;
+        }
+
+        .stats {
+          gap: 8px;
+        }
+
+        .stat {
+          min-height: 83px;
+          padding: 13px;
+        }
+
+        .stat-value {
+          font-size: 21px;
+        }
+
+        .toolbar {
+          grid-template-columns: 1fr 1fr;
+        }
+
+        .search-wrap {
+          grid-column: 1 / -1;
+        }
+
+        .student-list {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 380px) {
+        .stats {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="brand"><span class="brand-mark">B</span> BKA · Registro</div>
+      <p class="eyebrow">Directorio</p>
+      <h1>Estudiantes</h1>
+      <p class="intro">Consulta los registros y sus datos asociados.</p>
+    </header>
+
+    <main>
+      <section class="stats" aria-label="Resumen">
+        <div class="stat">
+          <span class="stat-label">Estudiantes</span>
+          <strong class="stat-value" id="total-count">—</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Disciplinas</span>
+          <strong class="stat-value" id="discipline-count">—</strong>
+        </div>
+        <div class="stat">
+          <span class="stat-label">Planes</span>
+          <strong class="stat-value" id="plan-count">—</strong>
+        </div>
+      </section>
+
+      <section class="toolbar" aria-label="Buscar y filtrar estudiantes">
+        <label class="search-wrap">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input id="search" type="search" placeholder="Buscar en los registros..." aria-label="Buscar en los registros" />
+        </label>
+        <select id="discipline-filter" aria-label="Filtrar por disciplina">
+          <option value="">Todas las disciplinas</option>
+        </select>
+        <select id="plan-filter" aria-label="Filtrar por plan">
+          <option value="">Todos los planes</option>
+        </select>
+      </section>
+
+      <p class="result-count" id="result-count" aria-live="polite">Cargando registros…</p>
+      <section class="student-list" id="student-list" aria-live="polite"></section>
+      <div class="load-more-wrap">
+        <button class="load-more" id="load-more" type="button" hidden>Mostrar más</button>
+      </div>
+    </main>
+
+    <footer>Directorio de estudiantes · BKA</footer>
+
+    <script>
+      const fields = [
+        ["student_id", "ID de estudiante"],
+        ["user_id", "ID de usuario"],
+        ["email", "Correo electrónico"],
+        ["photo_url", "URL de foto"],
+        ["blood_type", "Grupo sanguíneo"],
+        ["emergency_contact", "Contacto de emergencia"],
+        ["emergency_phone", "Teléfono de emergencia"],
+        ["branch_id", "ID de sede"],
+        ["enrollment_date", "Fecha de inscripción"],
+        ["created_at", "Fecha de creación"],
+      ];
+      const pageSize = 36;
+      const searchInput = document.getElementById("search");
+      const disciplineFilter = document.getElementById("discipline-filter");
+      const planFilter = document.getElementById("plan-filter");
+      const studentList = document.getElementById("student-list");
+      const resultCount = document.getElementById("result-count");
+      const loadMoreButton = document.getElementById("load-more");
+      let students = [];
+      let visibleCount = pageSize;
+
+      function normalize(value) {
+        return String(value ?? "")
+          .normalize("NFD")
+          .replace(/\p{Diacritic}/gu, "")
+          .toLocaleLowerCase("es");
+      }
+
+      function addOptions(select, values) {
+        [...new Set(values.filter(Boolean))]
+          .sort((a, b) => a.localeCompare(b, "es"))
+          .forEach((value) => {
+            const option = document.createElement("option");
+            option.value = value;
+            option.textContent = value;
+            select.append(option);
+          });
+      }
+
+      function makeDetail(label, value) {
+        const detail = document.createElement("div");
+        detail.className = "detail";
+
+        const detailLabel = document.createElement("span");
+        detailLabel.className = "detail-label";
+        detailLabel.textContent = label;
+
+        const detailValue = document.createElement("span");
+        detailValue.className = "detail-value";
+        detailValue.textContent = value == null || value === "" ? "—" : String(value);
+
+        detail.append(detailLabel, detailValue);
+        return detail;
+      }
+
+      function makeCard(student) {
+        const card = document.createElement("article");
+        card.className = "student-card";
+
+        const heading = document.createElement("div");
+        heading.className = "card-heading";
+
+        const identity = document.createElement("div");
+        const name = document.createElement("h2");
+        name.className = "student-name";
+        name.textContent = student.name || "Sin nombre";
+
+        const meta = document.createElement("p");
+        meta.className = "student-meta";
+        meta.textContent = [student.discipline, student.grade].filter(Boolean).join(" · ") || "—";
+        identity.append(name, meta);
+
+        const plan = document.createElement("span");
+        plan.className = "plan";
+        plan.textContent = student.plan_type || "Sin plan";
+        heading.append(identity, plan);
+
+        const details = document.createElement("div");
+        details.className = "details";
+        fields.forEach(([key, label]) => details.append(makeDetail(label, student[key])));
+        card.append(heading, details);
+        return card;
+      }
+
+      function getFilteredStudents() {
+        const query = normalize(searchInput.value.trim());
+        const discipline = disciplineFilter.value;
+        const plan = planFilter.value;
+
+        return students.filter((student) => {
+          const matchesQuery = !query || Object.values(student).some((value) => normalize(value).includes(query));
+          return matchesQuery
+            && (!discipline || student.discipline === discipline)
+            && (!plan || student.plan_type === plan);
+        });
+      }
+
+      function render() {
+        const filtered = getFilteredStudents();
+        const shown = filtered.slice(0, visibleCount);
+        studentList.replaceChildren();
+
+        if (shown.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty";
+          empty.textContent = "No se encontraron registros.";
+          studentList.append(empty);
+        } else {
+          shown.forEach((student) => studentList.append(makeCard(student)));
+        }
+
+        resultCount.textContent = `Mostrando ${shown.length} de ${filtered.length} registros`;
+        loadMoreButton.hidden = shown.length >= filtered.length;
+      }
+
+      async function loadStudents() {
+        try {
+          const response = await fetch("./data.json");
+          if (!response.ok) {
+            throw new Error(`No se pudo cargar data.json (HTTP ${response.status}).`);
+          }
+
+          const data = await response.json();
+          if (!Array.isArray(data)) {
+            throw new Error("El archivo data.json no contiene una lista de registros.");
+          }
+
+          students = data;
+          document.getElementById("total-count").textContent = students.length.toLocaleString("es");
+          document.getElementById("discipline-count").textContent =
+            new Set(students.map((student) => student.discipline).filter(Boolean)).size.toLocaleString("es");
+          document.getElementById("plan-count").textContent =
+            new Set(students.map((student) => student.plan_type).filter(Boolean)).size.toLocaleString("es");
+
+          addOptions(disciplineFilter, students.map((student) => student.discipline));
+          addOptions(planFilter, students.map((student) => student.plan_type));
+          render();
+        } catch (error) {
+          resultCount.textContent = "No fue posible cargar los registros.";
+          const errorMessage = document.createElement("div");
+          errorMessage.className = "error";
+          errorMessage.textContent = error instanceof Error ? error.message : "Error desconocido al cargar los registros.";
+          studentList.replaceChildren(errorMessage);
+        }
+      }
+
+      searchInput.addEventListener("input", () => {
+        visibleCount = pageSize;
+        render();
+      });
+      disciplineFilter.addEventListener("change", () => {
+        visibleCount = pageSize;
+        render();
+      });
+      planFilter.addEventListener("change", () => {
+        visibleCount = pageSize;
+        render();
+      });
+      loadMoreButton.addEventListener("click", () => {
+        visibleCount += pageSize;
+        render();
+      });
+
+      loadStudents();
+    </script>
+  </body>
+</html>
